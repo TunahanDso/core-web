@@ -4,9 +4,10 @@ import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
-export default async function PortalLoginPage() {
+export default async function PortalLoginPage({ searchParams }: { searchParams: Promise<{ client?: string }> }) {
+  const tunix = (await searchParams).client === "tunix";
   const member = await getPortalMember();
-  if (member) redirect("/portal");
+  if (member) redirect(tunix ? "/portal/tunix" : "/portal");
 
   return (
     <main className="portalAuthPage">
@@ -29,7 +30,7 @@ export default async function PortalLoginPage() {
           <span className="portalAuthKicker">ÜYE GİRİŞİ</span>
           <h2>Tekrar hoş geldin.</h2>
           <p>CORE davetinle aktifleştirdiğin Yıldız öğrenci hesabını kullan.</p>
-          <PortalAuthForm mode="login" />
+          <PortalAuthForm mode="login" tunix={tunix} />
           <div className="portalAuthFoot">
             <span>İlk kez mi geliyorsun?</span>
             <a href="/portal/activate">Daveti aktifleştir →</a>

@@ -12,15 +12,18 @@ const initialState: PortalAuthState = {};
 export default function PortalAuthForm({
   mode,
   defaultEmail = "",
+  tunix = false,
 }: {
   mode: "login" | "activate";
   defaultEmail?: string;
+  tunix?: boolean;
 }) {
   const action = mode === "login" ? loginPortalAction : activatePortalAction;
   const [state, formAction, pending] = useActionState(action, initialState);
 
   return (
     <form className="portalAuthForm" action={formAction}>
+      {tunix && <input type="hidden" name="client" value="tunix" />}
       <label>
         <span>Yıldız öğrenci e-postası</span>
         <input
