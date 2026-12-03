@@ -49,7 +49,7 @@ export async function loginPortalAction(
   } catch (error) {
     return { error: error instanceof Error ? error.message : "Giriş başarısız." };
   }
-  redirect("/portal");
+  redirect(formData.get("client") === "tunix" ? "/portal/tunix" : "/portal");
 }
 
 export async function activatePortalAction(
