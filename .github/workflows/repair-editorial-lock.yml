@@ -1,0 +1,35 @@
+name: Repair editorial lockfile
+on:
+  push:
+    branches: [fix/editorial-production-lock]
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Match Cloudflare npm
+        run: npm install --global npm@10.9.2
+      - name: Regenerate lockfile and verify clean install
+        run: |
+          npm install --package-lock-only
+          npm ci
+          npm run schema:generate
+          git diff --exit-code -- lib/generated/portal-migrations.ts
+          npm run validate:contracts
+          npm run test:unit
+          npm run typecheck
+          npm run build
+          npm run deploy -- --dry-run
+      - name: Commit verified lockfile to repair branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git diff --cached --quiet && exit 0
+          git commit -m "fix: regenerate and verify PDF.js dependency lock"
+          git push origin HEAD:fix/editorial-production-lock
