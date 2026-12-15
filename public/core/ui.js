@@ -57,8 +57,8 @@ if($('#reader')){
   if(pending||reader.dataset.state==='ready')return;
   pending=true;reader.dataset.state='loading';
   if(status)status.textContent=tr?'PDF yükleniyor…':'Loading PDF…';
-  try{const m=await import('/core/read.mjs?v=editorial-73');await m.start(reader,tr);reader.dataset.state='ready'}
-  catch(error){console.error('PDF reader',error);reader.dataset.state='error';if(status)status.textContent=tr?'Okuyucu yüklenemedi. Tekrar deneyin veya PDF’yi tarayıcıda açın.':'Reader could not load. Retry or open the PDF in your browser.';reader.querySelectorAll('.tools,.thumbs,.pages').forEach(e=>e.remove())}
+  try{const m=await import('/core/read.mjs?v=compat74');await m.start(reader,tr);reader.dataset.state='ready'}
+  catch(error){console.error('PDF reader',error);reader.dataset.state='error';if(status)status.textContent=tr?'Bu tarayıcı gömülü okuyucuyu başlatamadı. Dergiyi aşağıdaki PDF bağlantısıyla doğrudan okuyabilirsiniz.':'This browser could not start the embedded reader. Open the PDF directly below.';reader.querySelectorAll('.tools,.thumbs,.pages').forEach(e=>e.remove())}
   finally{pending=false}
  }
  reader.querySelector('#reader-start')?.addEventListener('click',openReader);

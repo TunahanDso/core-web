@@ -35,6 +35,14 @@ assert.equal((page.headers.get("x-content-type-options")||"").toLowerCase(),"nos
 assert.ok(page.headers.get("referrer-policy"));
 assert.match(await page.text(),/id="atlas"/,"New homepage missing");
 await healthy("/en");
+const oldHydro=await healthy("/tr/kayitlar/hydronom");
+assert.equal(new URL(oldHydro.url).pathname,"/tr/teknolojiler/hydronom");
+const hydroHtml=await oldHydro.text();
+assert.ok(hydroHtml.includes("architecture-flow"));
+assert.ok(!hydroHtml.includes('/tr/yarismalar/njord'));
+assert.ok(!hydroHtml.includes('/tr/envanter/jetson'));
+const aboutHtml=await (await healthy("/tr/hakkimizda")).text();
+assert.ok(!aboutHtml.includes('class="team-feature"'));
 const sections=["projeler","dergiler","envanter","kurucular"];
 for(const kind of sections){
  const html=await (await healthy("/tr/"+kind)).text();

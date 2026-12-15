@@ -1,7 +1,7 @@
-import {getDocument,GlobalWorkerOptions,Util} from './pdf.min.mjs'
-GlobalWorkerOptions.workerSrc='/core/pdf.worker.min.mjs'
+import {getDocument,GlobalWorkerOptions,Util} from './pdf.min.mjs?v=compat74'
+GlobalWorkerOptions.workerSrc='/core/pdf.worker.min.mjs?v=compat74'
 export async function start(root,tr){
- const src=root.dataset.source, doc=await getDocument({url:src,isEvalSupported:false,enableXfa:false}).promise
+ const src=root.dataset.source, doc=await getDocument({url:src,isEvalSupported:false,enableXfa:false,useWasm:false}).promise
  const T=(a,b)=>tr?a:b, key='read:'+src, max=doc.numPages
  let saved=1;try{saved=localStorage.getItem(key)||1}catch{}
  let num=Number(new URLSearchParams(location.search).get('p')||saved||1), zoom=1, fit=false, spread=false, ticket=0, term=''
@@ -41,7 +41,7 @@ export async function start(root,tr){
  const id=++ticket,frag=document.createDocumentFragment()
  for(let i=num;i<=Math.min(max,num+count()-1);i++){
  const p=await doc.getPage(i),base=p.getViewport({scale:1}),scale=zoom*Math.min((Math.max(240,root.clientWidth-36))/count()/base.width,fit?innerHeight*.69/base.height:1e5)
- const view=p.getViewport({scale}),sheet=make('div',frag,'sheet'),c=make('canvas',sheet),ratio=Math.min(2,devicePixelRatio,3200/view.width)
+ const view=p.getViewport({scale}),sheet=make('div',frag,'sheet'),c=make('canvas',sheet),ratio=Math.min(2,window.devicePixelRatio||1,2200/view.width,3000/view.height,Math.sqrt(5000000/(view.width*view.height)))
  c.width=view.width*ratio;c.height=view.height*ratio;c.style.width=view.width+'px';c.style.height=view.height+'px'
  await p.render({canvasContext:c.getContext('2d'),viewport:view,transform:[ratio,0,0,ratio,0,0]}).promise
  if(ticket!==id)return

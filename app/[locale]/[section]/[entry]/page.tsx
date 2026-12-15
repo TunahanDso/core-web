@@ -12,7 +12,9 @@ async function view({params}:Props){
  if(!isLocale(locale))notFound()
  if(section==='arsiv')redirect('/'+locale+'/dergiler')
  if(section==='projeler'&&['arazi-robotu','rover'].includes(entry))redirect('/'+locale+'/projeler/arazi')
- const page=render(await catalog(section==='kayitlar'),locale,section,entry)
+ const rows=await catalog(section==='kayitlar')
+ if(section==='kayitlar'&&entry){const canonical=rows.find(e=>e.kind==='teknolojiler'&&e.id===entry)||rows.find(e=>e.kind==='projeler'&&e.id===entry);if(canonical)redirect('/'+locale+'/'+canonical.kind+'/'+canonical.id)}
+ const page=render(rows,locale,section,entry)
  if(!page)notFound()
  return {...page,path:[section,entry].filter(Boolean).join('/'),locale}
 }
@@ -23,5 +25,5 @@ export async function generateMetadata(props:Props){
 }
 export default async function Page(props:Props){
  const {html}=await view(props)
- return <><div dangerouslySetInnerHTML={{__html:html}}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'YTÜ CORE',url:'https://ytucore.com'})}}/><script src="/core/ui.js?v=editorial-73" async/></>
+ return <><div dangerouslySetInnerHTML={{__html:html}}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'YTÜ CORE',url:'https://ytucore.com'})}}/><script src="/core/ui.js?v=compat74" async/></>
 }

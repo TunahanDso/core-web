@@ -8,7 +8,9 @@ for(const lang of ['tr','en']){
   assert.ok(!p.html.includes('href="/'+lang+'/arsiv'),kind+'/'+id+' public archive')
   assert.ok(!p.html.includes('href="/'+lang+'/projects'),kind+'/'+id+' legacy link')
  }
- const home=render(rows,lang).html;assert.ok(home.includes('/'+lang+'/takimlar/marine'));assert.ok(home.includes('founder-grid'))
+ const home=render(rows,lang).html;assert.ok(home.includes('/'+lang+'/takimlar/marine'));assert.ok(home.includes('founder-grid'));assert.ok(!home.includes('team-feature'))
+ const about=render(rows,lang,'hakkimizda').html;assert.ok(!about.includes('team-feature'));assert.ok(!about.includes('founder-grid'))
+ const hyd=render(rows,lang,'teknolojiler','hydronom').html;assert.ok(hyd.includes('architecture-flow'));assert.ok(!hyd.includes('/'+lang+'/yarismalar/njord'));assert.ok(!hyd.includes('/'+lang+'/envanter/jetson'))
  const hydro=render(rows,lang,'teknolojiler','hydrocard').html;assert.ok(hydro.includes('hardware-diagram'))
  const mag=render(rows,lang,'dergiler').html;assert.ok(mag.includes('editor-preview'))
  assert.ok(render(rows,lang,'dergiler','sayi-05').html.includes('reader-start'))
