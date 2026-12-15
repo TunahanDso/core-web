@@ -16,3 +16,5 @@ for(const lang of ['tr','en']){
  assert.ok(render(rows,lang,'dergiler','sayi-05').html.includes('reader-start'))
 }
 console.log('Editorial render checks passed')
+
+for(const lang of ['tr','en']){const detail=render(rows,lang,'projeler','mavera').html;assert.ok(detail.includes('detail-lead with-feature'));assert.ok(detail.includes('media-feature'));assert.ok(!/class="atlas-media media-feature"[^>]*srcset=/.test(detail));const mag=render(rows,lang,'dergiler').html;assert.ok(mag.includes('magazine-grid'));assert.ok(mag.includes('media-cover'))}

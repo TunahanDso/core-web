@@ -211,3 +211,43 @@ body:has(#atlas){max-width:none;width:100%;background:#0a0d0f}body:has(#atlas)::
 #atlas .footer-bottom{grid-template-columns:1fr auto}
 #atlas .publication-note{font-size:13px;line-height:1.5;opacity:.85}
 #atlas .team-vehicles h2{font-size:24px}
+
+/* Editorial photography: native aspect ratios, content-led compositions and crisp source files. */
+#atlas .cards article,#atlas .team-feature{background:color-mix(in srgb,var(--fg) 3%,var(--bg));border:1px solid color-mix(in srgb,var(--rule) 70%,transparent);border-radius:6px;overflow:hidden}
+#atlas .cards article>a{padding:0;height:100%;display:flex;flex-direction:column}
+#atlas .cards article>a>.card-copy{padding:14px 14px 16px;flex:1}
+#atlas .card-media{overflow:hidden;aspect-ratio:16/10;background:color-mix(in srgb,var(--fg) 5%,var(--bg))}
+#atlas .card-media .atlas-media{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center}
+#atlas .cards article.text-card>a{padding:0}
+#atlas .card-copy small:empty{display:none}
+#atlas .team-feature a>.card-media{padding:0}
+#atlas .team-feature a>.team-copy{padding:14px}
+#atlas .team-feature .tags{padding:0 14px 14px}
+#atlas .magazine-grid .card-media{aspect-ratio:4/4.4;padding:16px;background:color-mix(in srgb,var(--fg) 4%,var(--bg))}
+#atlas .magazine-grid .card-media .media-cover{width:100%;height:100%;max-width:100%;max-height:none;object-fit:contain;margin:0}
+#atlas .detail-lead.with-feature{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center;margin:14px 0 24px}
+#atlas .detail-lead-copy{min-width:0}
+#atlas .detail-lead-copy .detail-copy{margin:22px 0 0}
+#atlas .detail-lead-copy .detail-copy h2{font-size:clamp(22px,2.3vw,30px)}
+#atlas .detail-lead-copy .lead-description{font-size:clamp(18px,1.65vw,23px)}
+#atlas .detail-lead .feature-media{min-width:0;max-width:100%;margin:0;align-self:center}
+#atlas .feature-media .atlas-media{height:auto;max-height:430px;width:100%;object-fit:contain;object-position:center;border-radius:5px}
+#atlas .about-story>.atlas-media,#atlas .home-technology .atlas-media{height:auto;max-height:350px;object-fit:contain;border-radius:5px}
+#atlas .project-story .story-images{display:flex;flex-direction:column;gap:0;max-width:1100px}
+#atlas .story-images figure{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(18px,3vw,36px);padding:18px 0;margin:0;border-bottom:1px solid var(--rule)}
+#atlas .story-images figure:nth-child(even)>.atlas-media{order:2}
+#atlas .story-images figure .atlas-media{width:100%;height:auto;max-height:300px;object-fit:contain;border-radius:4px}
+#atlas .story-images figcaption{margin:0;color:var(--fg)}
+#atlas .story-images figcaption p{font-family:"Segoe UI",Arial,sans-serif}
+#atlas .detail-intro>.story-images{display:flex;flex-direction:column}
+#atlas .splash>.atlas-media{object-fit:cover;object-position:center 54%}
+#atlas .book .atlas-media{object-fit:contain;max-height:460px;width:auto;max-width:100%}
+@media(max-width:760px){
+ #atlas .detail-lead.with-feature{grid-template-columns:1fr;gap:18px}
+ #atlas .feature-media .atlas-media{max-height:320px}
+ #atlas .story-images figure{grid-template-columns:1fr;gap:14px}
+ #atlas .story-images figure:nth-child(even)>.atlas-media{order:0}
+ #atlas .cards article>a>.card-copy,#atlas .team-feature a>.team-copy{padding:10px}
+ #atlas .magazine-grid .card-media{padding:10px}
+ #atlas .card-media{aspect-ratio:16/11}
+}
