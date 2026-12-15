@@ -55,3 +55,12 @@ Desktop stable release kanalı yalnız imzalı binary kabul eder. Geliştirme/PR
 ## Lisans
 
 Bu depo açık kaynak lisansı ile yayımlanmamaktadır. Kullanım/dağıtım koşulları için [LICENSE](LICENSE) dosyasına bakın.
+
+## Yayın merkezi
+
+Node 22.18+ ile npm install ve npm run dev kullanın. /tr ve /en kurumsal ana sayfalarıdır. /tr/projeler/arazi → /tr/envanter/os1 → /tr/dergiler/sayi-01?p=21#reader ziyaretçi yolunu izleyin. Yeni içerik için Cloudflare Access üzerinden /admin/atlas adresine girin.
+
+- [Mimari](ARCHITECTURE.md) ve [veri modeli](DATABASE-SCHEMA.md)
+- [Tasarım](DESIGN-SYSTEM.md) ve [içerik](CONTENT-MANAGEMENT.md)
+- [Dergi yayını](MAGAZINE-PUBLISHING.md) ve [envanter](INVENTORY-MANAGEMENT.md)
+- [Dağıtım](DEPLOYMENT.md), [güvenlik](SECURITY.md) ve [değişiklikler](CHANGELOG.md)

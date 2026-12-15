@@ -9,7 +9,7 @@ export const setup=[
  'CREATE TABLE IF NOT EXISTS atlas_mail (id INTEGER PRIMARY KEY, data TEXT NOT NULL, created TEXT DEFAULT CURRENT_TIMESTAMP)',
  'CREATE TABLE IF NOT EXISTS atlas_limit (k TEXT PRIMARY KEY,n INTEGER,expires INTEGER)'
 ]
-export async function ensure(){await DB.batch(setup.map(sql=>DB.prepare(sql)))}
+export async function ensure(){await DB.prepare(setup[0]).run();await DB.batch(setup.slice(1).map(sql=>DB.prepare(sql)))}
 export async function published(){
  const map=new Map(initial.map(e=>[e.id,e]))
  if(!DB)return initial
