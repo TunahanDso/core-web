@@ -1,3 +1,4 @@
+import {sections} from '@/lib/atlas/render.mjs'
 import {getAdminIdentity} from '@/lib/cms/auth'
 import {DB,MEDIA,ensure,initial} from '@/lib/atlas/db'
 const reply=(data:unknown,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}})
@@ -24,8 +25,13 @@ export async function POST(req:Request){
  await MEDIA.put('atlas/'+key,bytes,{httpMetadata:{contentType:type}})
  return reply({url:'/api/atlas/file/'+key})
  }
- const {entry:e,phase}=await req.json() as {entry:Record<string,string|number>,phase:string}
+ const {entry:e,phase}=await req.json().catch(()=>({})) as {entry:Record<string,string|number>,phase:string}
  if(!e||!['draft','review','ready','published','archived'].includes(phase)||!e.title||!e.tr||!e.en||![e.kind,e.id].every(v=>typeof v==='string'&&/^[a-z0-9-]{1,80}$/.test(v))||Object.values(e).some(v=>!['string','number'].includes(typeof v))||JSON.stringify(e).length>40000)return reply({},400)
+ if(!Object.hasOwn(sections,e.kind)||Object.entries(e).some(([key,v])=>typeof v!=='string'&&!['number','width','height','bytes','index','year'].includes(key)))return reply({},400)
+ const original=initial.find(row=>row.id===e.id)
+ const previous=await DB.prepare("SELECT json_extract(payload,'$.kind') AS kind FROM atlas_versions WHERE slug=? ORDER BY seq DESC LIMIT 1").bind(e.id).first<string>('kind')
+ if((original&&original.kind!==e.kind)||(previous&&previous!==e.kind))return reply({},409)
+ if(e.kind==='envanter'&&!['need','owned','loan','lab'].includes(String(e.ownership)))return reply({},422)
  if(e.kind==='dergiler'&&(!Number(e.number)||!Number(e.pages)||!e.img||!/^\/(core\/\d+|api\/atlas\/file\/[a-f0-9-]+)\.pdf$/.test(String(e.pdf))))return reply({},422)
  await DB.prepare('INSERT INTO atlas_versions(slug,phase,payload,actor) VALUES(?,?,?,?)').bind(e.id,phase,JSON.stringify(e),user.email).run()
  return reply({ok:true})

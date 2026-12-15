@@ -12,6 +12,7 @@ export const setup=[
 export async function ensure(){await DB.batch(setup.map(sql=>DB.prepare(sql)))}
 export async function published(){
  const map=new Map(initial.map(e=>[e.id,e]))
+ if(!DB)return initial
  try{
  const rows=await DB.prepare("SELECT slug,phase,payload FROM atlas_versions WHERE seq IN (SELECT MAX(seq) FROM atlas_versions WHERE phase IN ('published','archived') GROUP BY slug)").all<{slug:string,phase:string,payload:string}>()
  for(const r of rows.results)if(r.phase==='archived')map.delete(r.slug);else map.set(r.slug,JSON.parse(r.payload))

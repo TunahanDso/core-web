@@ -10,8 +10,10 @@ el('p',initial.length+' başlangıç kaydı · '+versions.length+' düzenleme ·
 const entries=[...versions.map(v=>JSON.parse(v.payload)),...initial]
 const pick=choose(['Yeni kayıt',...entries.map((e,i)=>e.kind+' / '+e.title+' · '+(versions[i]?versions[i].phase+' '+versions[i].created:'ilk sürüm'))])
 pick.ariaLabel='Kayıt ve sürüm'
-const fields={};for(const k of ['kind','id','title','titleEn','tr','en','body','english','projects','tech','team','status','ownership','brand','category','priority','date','year','deadline','url','ref','number','pages','toc','tocEn','img','pdf']){
- const label=el('label',k);fields[k]=el(['body','english','tr','en'].includes(k)?'textarea':'input','',label)
+const options={kind:["projeler","takimlar","birimler","kurucular","teknolojiler","envanter","yarismalar","arastirma","dergiler","arsiv","haberler","etkinlikler","duyurular","ortaklar","uyeler"],ownership:['','need','owned','loan','lab']}
+const fields={};for(const k of ['kind','id','title','titleEn','tr','en','body','english','io','ioEn','projects','tech','team','status','ownership','brand','category','priority','date','year','deadline','url','ref','number','pages','toc','tocEn','img','pdf']){
+ const label=el('label',k);if(options[k]){fields[k]=el('select','',label);for(const value of options[k])el('option',value,fields[k]);continue}
+ fields[k]=el(['body','english','tr','en'].includes(k)?'textarea':'input','',label)
 }
 el('p','Tüm alanlar yayınlanabilir. Özel kayıt girmeyin. İlişkilerde boşlukla ayrılmış proje veya teknoloji kodlarını kullanın. Aynı id ile yayınlamak yeni aktif sürüm oluşturur. Eski sürümü seçip yayınlayarak geri yükleyin.')
 const phase=choose(['draft','review','ready','published','archived'])
