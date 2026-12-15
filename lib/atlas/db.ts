@@ -15,7 +15,7 @@ export async function published(){
  if(!DB)return initial
  try{
  const rows=await DB.prepare("SELECT slug,phase,payload FROM atlas_versions WHERE seq IN (SELECT MAX(seq) FROM atlas_versions WHERE phase IN ('published','archived') GROUP BY slug)").all<{slug:string,phase:string,payload:string}>()
- for(const r of rows.results)if(r.phase==='archived')map.delete(r.slug);else map.set(r.slug,JSON.parse(r.payload))
+ for(const r of rows.results??[])if(r.phase==='archived')map.delete(r.slug);else map.set(r.slug,JSON.parse(r.payload))
  }catch(error){if(!String(error).includes('no such table: atlas_versions'))throw error}
  return Array.from(map.values())
 }

@@ -5,7 +5,9 @@ export async function GET(req:Request,{params}:{params:Promise<{key:string}>}){
  if(!/^[0-9a-f-]{36}\.(pdf|png|webp|jpg)$/.test(key))return new Response(null,{status:404})
  const path='/api/atlas/file/'+key
  if(!(await published()).some(e=>e.img===path||e.pdf===path)&&!(await getAdminIdentity()).authenticated)return new Response(null,{status:404})
- const f=await MEDIA.get('atlas/'+key,{range:req.headers})
+ type Ranged=NonNullable<Awaited<ReturnType<typeof MEDIA.get>>> & {range?:{offset?:number,length?:number}}
+ const bucket=MEDIA as unknown as {get(key:string,options:{range:Headers}):Promise<Ranged|null>}
+ const f=await bucket.get('atlas/'+key,{range:req.headers})
  if(!f)return new Response(null,{status:404})
  const h=new Headers({'Cache-Control':'private,no-store','Content-Security-Policy':"default-src 'none'; sandbox",'X-Content-Type-Options':'nosniff','Accept-Ranges':'bytes','Content-Type':f.httpMetadata?.contentType||'application/octet-stream'})
  const r=f.range
