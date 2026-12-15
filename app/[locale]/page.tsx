@@ -12,7 +12,7 @@ async function view({params}:Props){
  if(!isLocale(locale))notFound()
  if(section==='arsiv')redirect('/'+locale+'/dergiler')
  if(section==='projeler'&&['arazi-robotu','rover'].includes(entry))redirect('/'+locale+'/projeler/arazi')
- const page=render(await catalog(),locale,section,entry)
+ const page=render(await catalog(section==='kayitlar'),locale,section,entry)
  if(!page)notFound()
  return {...page,path:[section,entry].filter(Boolean).join('/'),locale}
 }
@@ -23,5 +23,5 @@ export async function generateMetadata(props:Props){
 }
 export default async function Page(props:Props){
  const {html}=await view(props)
- return <><div dangerouslySetInnerHTML={{__html:html}}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'YTÜ CORE',url:'https://ytucore.com'})}}/><script src="/core/ui.js" async/></>
+ return <><div dangerouslySetInnerHTML={{__html:html}}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'YTÜ CORE',url:'https://ytucore.com'})}}/><script src="/core/ui.js?v=editorial-73" async/></>
 }

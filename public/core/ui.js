@@ -8,14 +8,15 @@ const menu=$('.mast details')
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})
 document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})
 const system=matchMedia('(prefers-color-scheme: dark)')
-let pref=localStorage.getItem('core-tone')||'system'
+let pref='system';try{pref=localStorage.getItem('core-tone')||'system'}catch{};
+if(!['system','light','dark'].includes(pref))pref='system'
 function apply(){
  root.dataset.theme=pref==='system'?(system.matches?'dark':'light'):pref
  $('#tone').title=pref
  $('#tone').textContent={light:'☀',dark:'☾',system:'◐'}[pref]
 }
 apply();system.onchange=apply
-$('#tone').onclick=()=>{pref={system:system.matches?'light':'dark',light:system.matches?'system':'dark',dark:system.matches?'light':'system'}[pref];localStorage.setItem('core-tone',pref);apply()}
+$('#tone').onclick=()=>{pref={system:system.matches?'light':'dark',light:system.matches?'system':'dark',dark:system.matches?'light':'system'}[pref];try{localStorage.setItem('core-tone',pref)}catch{};apply()}
 const filter=$('.filter')
 if(filter){
  const cards=filter.nextElementSibling
@@ -56,7 +57,7 @@ if($('#reader')){
   if(pending||reader.dataset.state==='ready')return;
   pending=true;reader.dataset.state='loading';
   if(status)status.textContent=tr?'PDF yükleniyor…':'Loading PDF…';
-  try{const m=await import('/core/read.mjs');await m.start(reader,tr);reader.dataset.state='ready'}
+  try{const m=await import('/core/read.mjs?v=editorial-73');await m.start(reader,tr);reader.dataset.state='ready'}
   catch(error){console.error('PDF reader',error);reader.dataset.state='error';if(status)status.textContent=tr?'Okuyucu yüklenemedi. Tekrar deneyin veya PDF’yi tarayıcıda açın.':'Reader could not load. Retry or open the PDF in your browser.';reader.querySelectorAll('.tools,.thumbs,.pages').forEach(e=>e.remove())}
   finally{pending=false}
  }

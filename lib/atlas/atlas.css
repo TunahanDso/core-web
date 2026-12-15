@@ -148,3 +148,7 @@ body:has(#atlas){max-width:none;width:100%;background:#0a0d0f}body:has(#atlas)::
 #atlas #reader{scroll-margin-top:18px}
 @media(max-width:1000px){#atlas .team-grid,#atlas .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){#atlas .team-grid,#atlas .founder-grid,#atlas .hardware-board{grid-template-columns:1fr}#atlas .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}#atlas .footer-brand{grid-column:1/-1}#atlas .bus{transform:none}#atlas .page-intro{padding-top:20px}#atlas .book img{max-height:380px}#atlas .detail-intro>figure img{max-height:340px}}
+
+#atlas .story-images figcaption p{font-size:14px;color:var(--dim);margin:8px 0;line-height:1.55}
+#atlas .story-images figcaption strong{font:700 17px/1.4 system-ui,sans-serif;letter-spacing:0;color:var(--fg)}
+#atlas .story-images figcaption .line{margin:4px 0;font-size:12px}
