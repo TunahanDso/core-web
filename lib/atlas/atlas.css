@@ -202,3 +202,12 @@ body:has(#atlas){max-width:none;width:100%;background:#0a0d0f}body:has(#atlas)::
 @media(max-width:1050px){#atlas .cards,#atlas .team-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){#atlas .cards,#atlas .team-grid,#atlas .module-grid,#atlas .story-images{grid-template-columns:repeat(2,minmax(0,1fr))}#atlas .org-overview,#atlas .about-story,#atlas .relationships{grid-template-columns:1fr;gap:20px}#atlas .directory-panel{border-left:0;padding-left:0}#atlas .architecture-flow{grid-template-columns:repeat(2,minmax(0,1fr))}#atlas .footer-bottom{display:flex;flex-wrap:wrap}#atlas .footer-bottom>small:last-child{text-align:left}}
 @media(max-width:440px){#atlas .cards img,#atlas .team-feature img{height:108px}#atlas .cards img[src*="cover"]{height:170px}#atlas .cards article>a{padding:9px}#atlas .cards h3,#atlas .team-feature h3{font-size:17px}#atlas .cards p,#atlas .team-feature p{font-size:13px}#atlas .story-images{grid-template-columns:1fr}#atlas .relation-head{align-items:center}}
+
+/* Uniform link icon: independent of mobile emoji fonts. */
+#atlas .nav-arrow{display:inline-block;position:relative;width:.8em;height:.8em;margin-inline-start:.18em;vertical-align:-.02em;color:inherit;flex:none;font-size:.86em}
+#atlas .nav-arrow::before{content:"";position:absolute;width:.78em;height:1.5px;background:currentColor;left:.02em;top:.43em;transform:rotate(-45deg);transform-origin:center}
+#atlas .nav-arrow::after{content:"";position:absolute;right:.04em;top:.04em;width:.42em;height:.42em;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor}
+#atlas .directory-links .nav-arrow{margin-inline-start:0}
+#atlas .footer-bottom{grid-template-columns:1fr auto}
+#atlas .publication-note{font-size:13px;line-height:1.5;opacity:.85}
+#atlas .team-vehicles h2{font-size:24px}
