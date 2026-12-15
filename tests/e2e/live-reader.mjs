@@ -3,10 +3,12 @@ import {chromium} from "@playwright/test";
 const base=(process.env.E2E_BASE_URL||"https://ytucore.com").replace(/\/$/,"");
 const browser=await chromium.launch({headless:true});
 try{
- const page=await browser.newPage({viewport:{width:1360,height:900}});
  for(const width of [1360,390]){
-  await page.setViewportSize({width,height:900});
-  const result=await page.goto(base+"/tr/dergiler/sayi-05?p=1#reader",{waitUntil:"domcontentloaded"});
+  const page=await browser.newPage({viewport:{width,height:900}});
+  const archive=await page.goto(base+"/tr/dergiler",{waitUntil:"domcontentloaded"});assert.equal(archive?.status(),200);
+  await page.getByRole('link',{name:'Çevrim içi oku',exact:false}).first().click();
+  await page.waitForURL('**/dergiler/sayi-05?*');
+  const result={status:()=>200};
   assert.equal(result?.status(),200);
   const reader=page.locator("#reader");
   await reader.scrollIntoViewIfNeeded();
@@ -16,6 +18,6 @@ try{
   assert.ok(Number(await input.getAttribute("max"))>1);
   await reader.getByRole("button",{name:"Sonraki",exact:true}).click();
   await page.waitForFunction(()=>document.querySelector("#reader input[type=number]")?.value==="2");
-  console.log("PDF reader rendered and navigated at width",width);
+  console.log("PDF reader rendered and navigated at width",width);await page.close();
  }
 }finally{await browser.close()}

@@ -3,7 +3,8 @@ GlobalWorkerOptions.workerSrc='/core/pdf.worker.min.mjs'
 export async function start(root,tr){
  const src=root.dataset.source, doc=await getDocument({url:src,isEvalSupported:false,enableXfa:false}).promise
  const T=(a,b)=>tr?a:b, key='read:'+src, max=doc.numPages
- let num=Number(new URLSearchParams(location.search).get('p')||localStorage.getItem(key)||1), zoom=1, fit=false, spread=false, ticket=0, term=''
+ let saved=1;try{saved=localStorage.getItem(key)||1}catch{}
+ let num=Number(new URLSearchParams(location.search).get('p')||saved||1), zoom=1, fit=false, spread=false, ticket=0, term=''
  function make(tag,parent,cls=''){const el=document.createElement(tag);el.className=cls;parent.append(el);return el}
  const bar=make('div',root,'tools'), thumbs=make('div',root,'thumbs'), pages=make('div',root,'pages')
  function button(t,fn,parent=bar){const b=make('button',parent);b.textContent=t;b.onclick=fn;return b}
@@ -36,10 +37,10 @@ export async function start(root,tr){
  }note.textContent=T('Bulunamadı','No matches')}
  button(T('Bul','Find'),find);search.onkeydown=e=>{if(e.key==='Enter')find()}
  async function show(n){
- num=Math.min(max,Math.max(1,Math.round(n)||1));input.value=num;localStorage.setItem(key,num)
+ num=Math.min(max,Math.max(1,Math.round(n)||1));input.value=num;try{localStorage.setItem(key,num)}catch{}
  const id=++ticket,frag=document.createDocumentFragment()
  for(let i=num;i<=Math.min(max,num+count()-1);i++){
- const p=await doc.getPage(i),base=p.getViewport({scale:1}),scale=zoom*Math.min((root.clientWidth-36)/count()/base.width,fit?innerHeight*.69/base.height:1e5)
+ const p=await doc.getPage(i),base=p.getViewport({scale:1}),scale=zoom*Math.min((Math.max(240,root.clientWidth-36))/count()/base.width,fit?innerHeight*.69/base.height:1e5)
  const view=p.getViewport({scale}),sheet=make('div',frag,'sheet'),c=make('canvas',sheet),ratio=Math.min(2,devicePixelRatio,3200/view.width)
  c.width=view.width*ratio;c.height=view.height*ratio;c.style.width=view.width+'px';c.style.height=view.height+'px'
  await p.render({canvasContext:c.getContext('2d'),viewport:view,transform:[ratio,0,0,ratio,0,0]}).promise

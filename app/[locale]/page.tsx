@@ -1,15 +1,16 @@
 import {notFound,redirect} from 'next/navigation'
 import {cache} from 'react'
 import {isLocale} from '@/lib/i18n'
-import {published} from '@/lib/atlas/db'
+import {publicCatalog} from '@/lib/atlas/public-catalog'
 import {render} from '@/lib/atlas/render.mjs'
 import '@/lib/atlas/atlas.css'
 export const dynamic='force-dynamic'
 type Props={params:Promise<{locale:string,section?:string,entry?:string}>}
-const catalog=cache(published)
+const catalog=cache(publicCatalog)
 async function view({params}:Props){
  const {locale,section='',entry=''}=await params
  if(!isLocale(locale))notFound()
+ if(section==='arsiv')redirect('/'+locale+'/dergiler')
  if(section==='projeler'&&['arazi-robotu','rover'].includes(entry))redirect('/'+locale+'/projeler/arazi')
  const page=render(await catalog(),locale,section,entry)
  if(!page)notFound()

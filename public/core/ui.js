@@ -50,8 +50,20 @@ if(f){
 }
 if($('#share'))$('#share').onclick=async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent=tr?'Kopyalandı':'Copied'}catch{prompt('URL',location.href)}}
 if($('#reader')){
- const obs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){obs.disconnect();import('/core/read.mjs').then(m=>m.start($('#reader'),tr)).catch(()=>$('#reader').prepend(tr?'Okuyucu açılamadı. ':'Could not open reader. '))}})
- obs.observe($('#reader'))
+ const reader=$('#reader'), status=reader.querySelector('[role=status]');
+ let pending=false;
+ async function openReader(){
+  if(pending||reader.dataset.state==='ready')return;
+  pending=true;reader.dataset.state='loading';
+  if(status)status.textContent=tr?'PDF yükleniyor…':'Loading PDF…';
+  try{const m=await import('/core/read.mjs');await m.start(reader,tr);reader.dataset.state='ready'}
+  catch(error){console.error('PDF reader',error);reader.dataset.state='error';if(status)status.textContent=tr?'Okuyucu yüklenemedi. Tekrar deneyin veya PDF’yi tarayıcıda açın.':'Reader could not load. Retry or open the PDF in your browser.';reader.querySelectorAll('.tools,.thumbs,.pages').forEach(e=>e.remove())}
+  finally{pending=false}
+ }
+ reader.querySelector('#reader-start')?.addEventListener('click',openReader);
+ if(location.hash==='#reader')openReader();
+ window.addEventListener('hashchange',()=>{if(location.hash==='#reader')openReader()});
+ if('IntersectionObserver' in window){const obs=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){obs.disconnect();openReader()}});obs.observe(reader)}else openReader();
 }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot()
