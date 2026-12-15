@@ -34,3 +34,6 @@ tsconfig.tsbuildinfo
 # Browser test output
 /playwright-report/
 /test-results/
+
+# Generated public build identity
+/public/core/release.json
