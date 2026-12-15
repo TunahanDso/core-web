@@ -7,6 +7,7 @@ import { portalBootstrapStatus } from "@/lib/portal/bootstrap";
 export const dynamic = "force-dynamic";
 
 const publicModules = [
+  ["Yayın merkezi", "Dergiler, araçlar, envanter, görseller ve başvurular.", "/admin/atlas", true, "YC"],
   ["Projeler", "Portföy, entegrasyonlar, sahiplik ve ilerleme.", "/admin/projects", true, "PJ"],
   ["Yarışmalar", "Saha hedefleri, tarihler, konumlar ve plan durumu.", "/admin/competitions", true, "CP"],
   ["İçerik", "TR/EN vitrin sayfaları, ana metinler ve SEO.", "/admin/content", true, "CT"],

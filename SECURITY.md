@@ -58,3 +58,11 @@ The internal CA does not create Microsoft/public-CA reputation. It establishes a
 ## Reporting
 
 Do not publish active credentials, private keys, live bearer tokens or exploitable security details in public issues. Revoke exposed credentials before documenting the incident.
+
+## Publication surfaces
+
+Protect /admin/* with Cloudflare Access. The publication desk calls /admin/atlas/data. Both this path and /api/atlas check Access identity on the server and require an email. Mutations require same-origin requests and X-Atlas. Do not grant CMS access through an ordinary member session.
+
+Uploads use random object names, content type and signature checks and a 32 MB decimal limit. These checks do not scan malware. Review source, licensing and embedded content before publishing. Keep the bucket private. Only active objects or verified admins may use the file handler. Static press assets remain public even if their catalog entry is archived.
+
+The public contact handler accepts same-origin JSON, checks lengths, rejects honeypot input and limits each network address to four accepted requests per ten-minute window. The D1 inbox contains personal data. Restrict administration to trusted editors, assign retention ownership and remove expired messages according to the approved retention policy. Never store private material in catalog fields.

@@ -1,0 +1,1 @@
+export default function robots(){return {rules:{userAgent:'*',allow:'/',disallow:['/portal','/admin','/api/']},sitemap:'https://ytucore.com/sitemap.xml'}}

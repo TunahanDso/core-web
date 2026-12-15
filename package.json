@@ -7,8 +7,9 @@
     "node": ">=20.9.0"
   },
   "scripts": {
-    "dev": "vite dev",
-    "dev:vinext": "vinext dev --port 3001",
+    "dev": "node scripts/prepare-press.mjs && vite dev",
+    "dev:vinext": "node scripts/prepare-press.mjs && vinext dev --port 3001",
+    "prebuild": "node scripts/prepare-press.mjs",
     "build": "vite build",
     "start": "vinext start",
     "deploy": "vinext-cloudflare deploy --config dist/server/wrangler.json --skip-build",
@@ -55,7 +56,8 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-server-dom-webpack": "19.3.0",
-    "vinext": "1.0.0-beta.13"
+    "vinext": "1.0.0-beta.13",
+    "pdfjs-dist": "5.4.624"
   },
   "devDependencies": {
     "@capacitor/android": "8.5.2",
