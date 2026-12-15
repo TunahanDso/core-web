@@ -124,6 +124,7 @@ export default async function PublicChrome({
 
             <a href={`/${locale}/research`}>{l.research}</a>
             <a href={`/${locale}/competitions`}>{l.competitions}</a>
+            <a href={`/${locale}/dergiler`}>{locale==="tr"?"Dergiler":"Magazine"}</a>
             <a href={`/${locale}/about`}>{l.about}</a>
             <div className="navInlineUtility">
               <a className="portalNavLink" href="/portal">{l.portal}</a>

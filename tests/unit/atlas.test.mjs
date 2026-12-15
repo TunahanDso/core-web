@@ -32,7 +32,7 @@ test('responsive editorial navigation, search and reader',{skip:!existsSync('/us
  const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome'})
  try{
  mkdirSync('test-results/atlas',{recursive:true})
- for(const width of [390,1440]){
+ for(const width of [390,820,1440]){
  const page=await browser.newPage({viewport:{width,height:900}})
  page.setDefaultTimeout(10000)
  await page.route('**/*',route=>{
@@ -50,16 +50,19 @@ test('responsive editorial navigation, search and reader',{skip:!existsSync('/us
  await page.locator('.mast summary').click()
  await page.locator('.mast details a[href="/tr/projeler"]').click()
  await page.locator('a[href="/tr/projeler/arazi"]').first().click()
- await page.locator('a[href="/tr/envanter/jetson"]').first().click()
- await page.locator('a[href*="product=jetson"]').first().click()
- assert.equal(await page.locator('[name=product]').inputValue(),'jetson')
+ assert.ok(await page.locator('a[href*="/tr/yarismalar/"]').count())
+ await page.locator('a[href="/tr/envanter/os1"]').first().click()
+ assert.ok(await page.locator('a[href*="sayi-01?p=21"]').count())
+ await page.locator('a[href*="product=os1"]').first().click()
+ assert.equal(await page.locator('[name=product]').inputValue(),'os1')
  for(const path of ['tr','en/projeler','tr/envanter','tr/dergiler/sayi-01']){
  await page.goto('http://localhost/'+path)
  if(path==='tr/envanter'){
- await page.locator('.filter input').fill('Jetson')
+ await page.locator('.filter input').fill('Ouster')
  assert.equal(await page.locator('.filter + * > :visible').count(),1)
  }
  if(path.endsWith('01')){
+ assert.ok(await page.locator('a[download]').count())
  await page.locator('#reader').scrollIntoViewIfNeeded()
  await page.locator('#reader .pages canvas').first().waitFor()
  }
