@@ -39,7 +39,7 @@ test('responsive editorial navigation, search and reader',{skip:!existsSync('/us
  const u=new URL(route.request().url()),path=u.pathname
  if(u.hostname!=='localhost')return route.abort()
  if(/^\/core\/[\w.-]+$/.test(path)){
- const f=path.startsWith('/core/pdf.')?'node_modules/pdfjs-dist/build/'+path.split('/').pop():'public'+path
+ const f=path.startsWith('/core/pdf.')?'node_modules/pdfjs-dist/legacy/build/'+path.split('/').pop():'public'+path
  return existsSync(f)?route.fulfill({path:f}):route.abort()
  }
  const [,lang,k,id]=path.split('/')
@@ -53,12 +53,16 @@ test('responsive editorial navigation, search and reader',{skip:!existsSync('/us
  await page.locator('.mast summary').click()
  await page.locator('.mast details a[href="/tr/projeler"]').click()
  await page.locator('a[href="/tr/projeler/arazi"]').first().click()
- assert.ok(await page.locator('a[href*="/tr/yarismalar/"]').count())
+ assert.equal(await page.locator('.relationships').count(),0)
+ assert.ok(await page.locator('.feature-media img').count())
+ assert.equal(await page.locator('.feature-media img').getAttribute('srcset'),null)
+ await page.locator('.mast summary').click()
+ await page.locator('.mast details a[href="/tr/envanter"]').click()
  await page.locator('a[href="/tr/envanter/os1"]').first().click()
  assert.ok(await page.locator('a[href*="sayi-01?p=21"]').count())
  await page.locator('a[href*="product=os1"]').first().click()
  assert.equal(await page.locator('[name=product]').inputValue(),'os1')
- for(const path of ['tr','en/projeler','tr/envanter','tr/dergiler/sayi-01']){
+ for(const path of ['tr','en/projeler','tr/hakkimizda','tr/teknolojiler/hydronom','tr/projeler/arazi','tr/takimlar','tr/envanter','tr/dergiler','tr/dergiler/sayi-01']){
  await page.goto('http://localhost/'+path)
  if(path==='tr/envanter'){
  await page.locator('.filter input').fill('Ouster')
@@ -70,6 +74,13 @@ test('responsive editorial navigation, search and reader',{skip:!existsSync('/us
  await page.locator('#reader .pages canvas').first().waitFor()
  }
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' '+path)
+ assert.equal(await page.locator('main .relationships').count(),0)
+ assert.ok(await page.locator('main').evaluate(el=>!(/temsili görsel|temsili mühendislik görseli|↗/i.test(el.textContent))))
+ for(const img of await page.locator('main img.media-feature, main img.media-cover').all()){
+  await img.scrollIntoViewIfNeeded()
+  await img.evaluate(el=>el.decode())
+  assert.ok(await img.evaluate(el=>el.naturalWidth>0&&el.naturalHeight>0))
+ }
  await page.screenshot({path:'test-results/atlas/'+width+'-'+path.replaceAll('/','-')+'.png'})
  }
  await page.close()
