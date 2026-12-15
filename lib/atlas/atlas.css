@@ -70,3 +70,12 @@ body:has(#atlas){margin:0;background:#0a0d0f}body:has(#atlas) .scrollProgress{di
 @media(max-width:1100px){#atlas nav{display:none}}
 @media(max-width:700px){#atlas .splash{padding:52vw 5vw 62px}#atlas .splash img{height:65vw;object-position:65% center}#atlas .splash:after{background:linear-gradient(transparent 28vw,#060d12 65vw)}#atlas .splash small{color:white}#atlas .actions{gap:9px;font-size:14px}#atlas .duo,#atlas .event{grid-template-columns:1fr}#atlas .mast{gap:6px}#atlas .logo{font-size:17px}#atlas .splash .line{display:block;width:max-content}#atlas .book img{max-width:75%}}
 @media(max-width:380px){#atlas .actions>a:first-child{display:none}}
+#atlas .mast .actions{margin:0}
+#atlas footer{background:var(--bg);color:var(--fg)}
+#atlas main{max-width:none;overflow:visible}
+#atlas #desk{max-width:920px}
+#atlas #desk>select{width:100%}
+#atlas #desk button{margin:10px 10px 10px 0}
+#atlas #desk button:hover{color:var(--accent)}
+#atlas .mast details div{max-width:100%}
+@media(prefers-reduced-motion:reduce){html:has(#atlas){scroll-behavior:auto}}

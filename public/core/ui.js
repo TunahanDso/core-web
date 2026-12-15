@@ -4,6 +4,9 @@ const root=document.querySelector('#atlas')
 if(!root||root.dataset.ready)return
 root.dataset.ready='yes'
 const tr=root.lang==='tr', $=s=>root.querySelector(s),params=new URLSearchParams(location.search)
+const menu=$('.mast details')
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}})
+document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})
 const system=matchMedia('(prefers-color-scheme: dark)')
 let pref=localStorage.getItem('core-tone')||'system'
 function apply(){

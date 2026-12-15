@@ -44,9 +44,12 @@ test('responsive editorial navigation, search and reader',{skip:!existsSync('/us
  }
  const [,lang,k,id]=path.split('/')
  const data=render(rows,lang,k,id)
- return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+readFileSync('lib/atlas/atlas.css','utf8')+'</style>'+data.html+'<script src="/core/ui.js"></script></html>'})
+ return route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html lang="'+lang+'"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+readFileSync('app/globals.css','utf8')+readFileSync('lib/atlas/atlas.css','utf8')+'</style>'+data.html+'<script src="/core/ui.js"></script></html>'})
  })
  await page.goto('http://localhost/tr')
+ await page.locator('.mast a[href="/en"]').click()
+ assert.equal(await page.locator('#atlas').getAttribute('lang'),'en')
+ await page.locator('.mast a[href="/tr"]').click()
  await page.locator('.mast summary').click()
  await page.locator('.mast details a[href="/tr/projeler"]').click()
  await page.locator('a[href="/tr/projeler/arazi"]').first().click()
