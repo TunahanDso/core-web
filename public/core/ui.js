@@ -17,6 +17,44 @@ function apply(){
 }
 apply();system.onchange=apply
 $('#tone').onclick=()=>{pref={system:system.matches?'light':'dark',light:system.matches?'system':'dark',dark:system.matches?'light':'system'}[pref];try{localStorage.setItem('core-tone',pref)}catch{};apply()}
+const search=$('#hr-search')
+if(search){
+ const input=search.querySelector('input'), output=search.querySelector('output')
+ const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i')
+ const groups=[...root.querySelectorAll('.hr-group')].map(group=>[group,
+  [...group.querySelectorAll('details')].map(el=>[el,fold(el.querySelector('summary').textContent)])])
+ function filterTasks(){
+  let count=0
+  const query=fold(input.value.trim())
+  for(const [group,items] of groups){
+   let found=0
+   for(const [el,title] of items){
+    el.hidden=!title.includes(query)
+    if(!el.hidden)found++
+   }
+   group.hidden=!found
+   count+=found
+  }
+  output.textContent=count+(tr?' görev':' tasks')
+ }
+ function openTask(){
+  if(!/^#(hyd-[A-Z0-9-]+|tasks-(R[1-7]|HIL))$/.test(location.hash))return
+  const target=document.getElementById(location.hash.slice(1))
+  if(!target)return
+  input.value=''
+  filterTasks()
+  if(target.tagName==='DETAILS')target.open=true
+  target.scrollIntoView({block:'start'})
+ }
+ search.hidden=false
+ input.addEventListener('input',filterTasks)
+ window.addEventListener('hashchange',openTask)
+ root.addEventListener('click',event=>{
+  if(event.target.closest('a')?.getAttribute('href')===location.hash)openTask()
+ })
+ filterTasks()
+ openTask()
+}
 const filter=$('.filter')
 if(filter){
  const cards=filter.nextElementSibling
