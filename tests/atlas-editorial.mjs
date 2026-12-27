@@ -14,3 +14,50 @@ for(const lang of ['tr','en']){
  assert.ok(render(rows,lang,'dergiler','sayi-05').html.includes('reader-start'))
 }
 console.log('Editorial render checks passed')
+
+import {tasks} from '../lib/atlas/hydronom-tasks.mjs'
+import {existsSync} from 'node:fs'
+const seen=new Set()
+for(const [,id,tr,en,deps,line] of tasks){
+ assert.ok(!seen.has(id)&&tr&&en&&line>0)
+ assert.ok(deps.every(d=>seen.has(d)),id)
+ seen.add(id)
+}
+assert.equal(seen.size,160)
+assert.equal(tasks.flatMap(t=>t[4]).length,339)
+for(const lang of ['tr','en']){
+ const slug='hydronom-yol-haritasi'
+ const path='/'+lang+'/teknolojiler/'+slug
+ const page=render(rows,lang,'teknolojiler',slug)
+ for(const args of [[],['teknolojiler'],['teknolojiler','hydronom']])
+  assert.ok(render(rows,lang,...args).html.includes(path))
+ assert.equal((page.html.match(/<details id="hyd-/g)||[]).length,160)
+ for(const [,anchor] of page.html.matchAll(/href="#([^"]+)"/g))
+  assert.ok(page.html.includes('id="'+anchor+'"'),anchor)
+ assert.ok(!page.html.includes('undefined'))
+}
+if(existsSync('/usr/bin/google-chrome')){
+ const {chromium}=await import('@playwright/test')
+ const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome'})
+ try{
+  for(const lang of ['tr','en'])for(const width of [360,1366]){
+   const page=await browser.newPage({viewport:{width,height:800}})
+   page.setDefaultTimeout(8000)
+   const errors=[]
+   page.on('pageerror',e=>errors.push(e.message))
+   await page.setContent('<!doctype html><style>body{margin:0}'+readFileSync('lib/atlas/atlas.css','utf8')+'</style>'+render(rows,lang,'teknolojiler','hydronom-yol-haritasi').html)
+   await page.addScriptTag({content:readFileSync('public/core/ui.js','utf8')})
+   const search=page.locator('#hr-search input')
+   await search.fill('hyd-b02')
+   assert.equal(await page.locator('.hr-group details:visible').count(),1)
+   await page.locator('#hyd-B02 summary').click()
+   await page.locator('#hyd-B02 a[href="#hyd-B01"]').click()
+   await page.locator('#hyd-B01[open]').waitFor()
+   assert.equal(await search.inputValue(),'')
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   assert.deepEqual(errors,[])
+   console.log('Roadmap browser checks passed',lang,width)
+   await page.close()
+  }
+ }finally{await browser.close()}
+}

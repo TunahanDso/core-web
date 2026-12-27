@@ -23,5 +23,5 @@ export async function generateMetadata(props:Props){
 }
 export default async function Page(props:Props){
  const {html}=await view(props)
- return <><div dangerouslySetInnerHTML={{__html:html}}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'YTÜ CORE',url:'https://ytucore.com'})}}/><script src="/core/ui.js?v=editorial-73" async/></>
+ return <><div dangerouslySetInnerHTML={{__html:html}}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'YTÜ CORE',url:'https://ytucore.com'})}}/><script src="/core/ui.js?v=roadmap-2" async/></>
 }
