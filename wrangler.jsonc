@@ -8,6 +8,10 @@
     "global_fetch_strictly_public"
   ],
   "keep_vars": true,
+  "routes": [
+    { "pattern": "ytucore.com/*", "zone_name": "ytucore.com" },
+    { "pattern": "www.ytucore.com/*", "zone_name": "ytucore.com" }
+  ],
   "assets": {
     "binding": "ASSETS",
     "not_found_handling": "none"
