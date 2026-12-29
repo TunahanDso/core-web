@@ -19,6 +19,19 @@ function originalProtocol(request: NextRequest) {
 }
 
 export function proxy(request: NextRequest) {
+  const url = new URL(request.url);
+  const isWww = url.hostname === "www.ytucore.com";
+  const roadmap = url.pathname.match(/^\/(tr|en)\/teknolojiler\/hydronom-yol-haritasi\/?$/);
+  if (isWww || roadmap) {
+    if (isWww) {
+      url.protocol = "https:";
+      url.host = "ytucore.com";
+      url.port = "";
+    }
+    if (roadmap) url.pathname = `/${roadmap[1]}/teknolojiler/hydronom`;
+    return NextResponse.redirect(url, 301);
+  }
+
   if (process.env.NODE_ENV === "production" && originalProtocol(request) === "http") {
     const target = request.nextUrl.clone();
     target.protocol = "https:";
