@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import PublicAnalytics from "@/components/analytics/PublicAnalytics";
 import MotionRuntime from "@/components/MotionRuntime";
 import { isLocale } from "@/lib/i18n";
 
@@ -38,6 +39,7 @@ export default function LocaleLayout({ children }: LocaleLayoutProps) {
   return (
     <>
       <MotionRuntime />
+      <PublicAnalytics />
       <div className="scrollProgress" data-scroll-progress aria-hidden="true" />
       {children}
     </>
