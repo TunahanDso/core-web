@@ -38,7 +38,7 @@ test('responsive editorial navigation, search and reader',{skip:!existsSync('/us
  await page.route('**/*',route=>{
  const u=new URL(route.request().url()),path=u.pathname
  if(u.hostname!=='localhost')return route.abort()
- if(/^\/core\/[\w.-]+$/.test(path)){
+ if(/^\/(core|brand)\/[\w.-]+$/.test(path)){
  const f=path.startsWith('/core/pdf.')?'node_modules/pdfjs-dist/build/'+path.split('/').pop():'public'+path
  return existsSync(f)?route.fulfill({path:f}):route.abort()
  }

@@ -56,7 +56,7 @@ export default async function PublicChrome({
       <header className="siteHeader publicHeader">
         <a className="brand coreBrand" href={`/${locale}`} aria-label="YTÜ CORE">
           <span className="brandWords">
-            <img src="/brand/logo.svg" alt="YTÜ CORE" width="172" height="24" />
+            <img src="/brand/logo.svg" alt="YTÜ CORE" width="172" height="23" />
             <small>{l.student}</small>
           </span>
         </a>
@@ -151,7 +151,7 @@ export default async function PublicChrome({
       <footer className="publicFooter">
         <div className="footerBrand">
           <div>
-            <img src="/brand/logo.svg" alt="YTÜ CORE" width="172" height="24" />
+            <img src="/brand/logo.svg" alt="YTÜ CORE" width="172" height="23" />
             <small>{slogan}</small>
           </div>
         </div>
