@@ -26,11 +26,19 @@ for(const [,id,tr,en,deps,line] of tasks){
 assert.equal(seen.size,160)
 assert.equal(tasks.flatMap(t=>t[4]).length,339)
 for(const lang of ['tr','en']){
- const slug='hydronom-yol-haritasi'
+ const hc=render(rows,lang,'teknolojiler','hydrochip').html
+ assert.equal((hc.match(/class="hc-out /g)||[]).length,8)
+ assert.equal((hc.match(/class="hc-row"/g)||[]).length,5)
+ assert.ok(!hc.includes('undefined'))
+ for(const item of rows.filter(e=>e.kind==='yarismalar'&&e.tech==='hydrochip')){
+  assert.ok(hc.includes('/'+lang+'/yarismalar/'+item.id))
+  assert.ok(hc.includes(item.url))
+ }
+ const slug='hydronom'
  const path='/'+lang+'/teknolojiler/'+slug
  const page=render(rows,lang,'teknolojiler',slug)
- for(const args of [[],['teknolojiler'],['teknolojiler','hydronom']])
-  assert.ok(render(rows,lang,...args).html.includes(path))
+ for(const args of [[],['teknolojiler']])
+  assert.ok(render(rows,lang,...args).html.includes('href="'+path+'"'))
  assert.equal((page.html.match(/<details id="hyd-/g)||[]).length,160)
  for(const [,anchor] of page.html.matchAll(/href="#([^"]+)"/g))
   assert.ok(page.html.includes('id="'+anchor+'"'),anchor)
@@ -45,7 +53,7 @@ if(existsSync('/usr/bin/google-chrome')){
    page.setDefaultTimeout(8000)
    const errors=[]
    page.on('pageerror',e=>errors.push(e.message))
-   await page.setContent('<!doctype html><style>body{margin:0}'+readFileSync('lib/atlas/atlas.css','utf8')+'</style>'+render(rows,lang,'teknolojiler','hydronom-yol-haritasi').html)
+   await page.setContent('<!doctype html><style>body{margin:0}'+readFileSync('lib/atlas/atlas.css','utf8')+'</style>'+render(rows,lang,'teknolojiler','hydronom').html)
    await page.addScriptTag({content:readFileSync('public/core/ui.js','utf8')})
    const search=page.locator('#hr-search input')
    await search.fill('hyd-b02')
@@ -57,6 +65,13 @@ if(existsSync('/usr/bin/google-chrome')){
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
    assert.deepEqual(errors,[])
    console.log('Roadmap browser checks passed',lang,width)
+   await page.setContent('<!doctype html><style>body{margin:0}'+readFileSync('lib/atlas/atlas.css','utf8')+'</style>'+render(rows,lang,'teknolojiler','hydrochip').html)
+   for(let i=0;i<8;i++){
+    for(let k=0;k<3;k++)await page.locator('#hc'+k).setChecked(Boolean(i&(1<<k)))
+    const total=i.toString(2).split('1').length-1
+    assert.deepEqual(await page.locator('.hc-out:visible b').allTextContents(),[String(total%2),String(total>>1)])
+   }
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
    await page.close()
   }
  }finally{await browser.close()}
