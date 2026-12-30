@@ -30,7 +30,7 @@ export default function PortalShell({
       <aside className="portalSidebar">
         <div className="portalBrandRow">
           <Link className="portalBrand" href="/portal" prefetch={false}>
-            <span className="portalBrandMark">C</span>
+            <img className="portalBrandMark" style={{ background: "transparent" }} src="/portal-icon.svg" alt="" width="38" height="38" />
             <span className="portalBrandCopy">
               <b>YTÜ CORE</b>
               <small>İÇ PORTAL</small>

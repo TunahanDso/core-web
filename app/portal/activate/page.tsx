@@ -19,7 +19,7 @@ export default async function PortalActivatePage({
   return (
     <main className="portalAuthPage">
       <section className="portalAuthBrand portalAuthBrandActivation">
-        <a href="/tr">YTÜ CORE</a>
+        <a href="/tr"><img src="/brand/logo.svg" width="186" height="26" alt="YTÜ CORE" /></a>
         <div>
           <span>YALNIZCA DAVETLE</span>
           <h1>CORE kimliğin<br />burada başlıyor.</h1>

@@ -496,7 +496,7 @@ export default function PortalNativeExperience({
               <Icon name="back" />
             </button>
           ) : (
-            <span className="nativeBrandMark">C</span>
+            <img className="nativeBrandMark" style={{ background: "transparent" }} src="/portal-icon.svg" alt="" width="38" height="38" />
           )}
           <div className="nativeAppIdentity">
             <b>{nativeRouteTitle(pathname)}</b>

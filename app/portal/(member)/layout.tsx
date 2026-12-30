@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   icons: {
     icon: "/portal-icon.svg",
-    apple: "/portal-icon.svg",
+    apple: "/brand/apple-touch-icon.png",
   },
 };
 

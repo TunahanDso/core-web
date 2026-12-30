@@ -57,15 +57,8 @@ button,input,textarea{font:inherit}
 }
 .brand,.footerBrand{display:flex;align-items:center;gap:13px}
 .brand{font-size:15px;letter-spacing:.15em;font-weight:650}
-.brandMark{
-  width:34px;height:34px;
-  display:grid;place-items:center;
-  background:var(--orange);
-  color:#050608;
-  font-weight:950;
-  font-size:18px;
-  box-shadow:0 0 28px rgba(255,101,0,.24);
-}
+.brandWords img,.footerBrand img{display:block;height:auto;width:172px}
+@media(max-width:600px){.brandWords img{width:136px}}
 nav{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:12px;letter-spacing:.07em}
 nav>a{transition:.2s ease}
 nav>a:hover{color:var(--white)}
@@ -2757,13 +2750,6 @@ html,body{max-width:100%;overflow-x:clip}
   gap:clamp(14px,1.35vw,26px);
 }
 
-.coreLogoSvg{
-  width:25px;
-  height:25px;
-  display:block;
-}
-.coreLogoSvg path{fill:#07080a}
-.coreLogoSvg rect{fill:#f7f8fa}
 
 .clubIdentityRail{
   width:100vw;
@@ -2866,10 +2852,6 @@ html,body{max-width:100%;overflow-x:clip}
     justify-content:flex-start;
     max-width:100%;
   }
-  .coreLogoSvg{
-    width:24px;
-    height:24px;
-  }
 }
 
 @media(max-width:850px){
@@ -2905,10 +2887,6 @@ html,body{max-width:100%;overflow-x:clip}
   .publicHeader{
     padding-left:14px;
     padding-right:14px;
-  }
-  .coreLogoSvg{
-    width:22px;
-    height:22px;
   }
   .studentStamp::after{display:none}
   .clubIdentityRail{

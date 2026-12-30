@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/brand/logo.svg">
+  <img src="public/brand/logo-light.svg" width="350" alt="YTÜ CORE">
+</picture>
+
 # YTÜ CORE Platform
 
 YTÜ CORE'un public web sitesi, korumalı yönetim alanı ve üye mühendislik portalının ana uygulama deposu.

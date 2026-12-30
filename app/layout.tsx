@@ -5,6 +5,7 @@ import CoreRum from "@/components/analytics/CoreRum";
 
 export const metadata: Metadata = {
   title: "YTÜ CORE",
+  icons: { icon: "/portal-icon.svg", apple: "/brand/apple-touch-icon.png" },
   description: "Autonomous systems, engineering and research.",
 };
 
