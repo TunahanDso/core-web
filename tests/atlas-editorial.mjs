@@ -10,6 +10,7 @@ for(const lang of ['tr','en']){
   assert.ok(!p.html.includes('href="/'+lang+'/projects'),kind+'/'+id+' legacy link')
  }
  const home=render(rows,lang).html;assert.ok(home.includes('/'+lang+'/takimlar/marine'));assert.ok(home.includes('founder-grid'))
+ assert.equal((home.match(/class="logo"[^>]*>YTÜ CORE<\/a>/g)||[]).length,2,'header and footer use the CSS logo, without the retired C mark')
  const hydro=render(rows,lang,'teknolojiler','hydrocard').html;assert.ok(hydro.includes('hardware-diagram'))
  const mag=render(rows,lang,'dergiler').html;assert.ok(mag.includes('editor-preview'))
  assert.ok(render(rows,lang,'dergiler','sayi-05').html.includes('reader-start'))

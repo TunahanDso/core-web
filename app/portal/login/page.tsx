@@ -11,7 +11,7 @@ export default async function PortalLoginPage() {
   return (
     <main className="portalAuthPage">
       <section className="portalAuthBrand">
-        <a href="/tr"><img src="/brand/logo.svg" width="186" height="26" alt="YTÜ CORE" /></a>
+        <a href="/tr"><img src="/brand/logo.svg" width="197" height="26" alt="YTÜ CORE" /></a>
         <div>
           <span>İÇ AĞ</span>
           <h1>Birlikte üret.<br />Hiçbir bilgiyi kaybetme.</h1>

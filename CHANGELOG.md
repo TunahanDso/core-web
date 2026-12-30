@@ -1,5 +1,12 @@
 # Değişiklikler
 
+## 30 Aralık 2026 · Resmî logo
+
+- Eski "C" işareti sitenin üst ve alt bölümünden kaldırıldı. Açık ve koyu temada resmî yatay logo kullanılıyor.
+- public/brand, uygulama ikonları, masaüstü ikonu, mobil kabuk ve bakım sayfası YTÜ CORE Marka Kiti'ndeki ana vektörlerden yeniden üretildi (Core Turuncu #FE5D02).
+- /favicon.ico ve varsayılan paylaşım görseli eklendi.
+- Yayımlanmış dergi kapakları ve PDF'ler değiştirilmedi.
+
 ## 15 Aralık 2026 · Yayın merkezi
 
 - İki dilde ana sayfa, araç ve teknoloji detayları, ortak birimler, kurucular, yarışma takvimi ve araştırma yazıları eklendi.

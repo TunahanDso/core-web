@@ -5,7 +5,14 @@ import CoreRum from "@/components/analytics/CoreRum";
 
 export const metadata: Metadata = {
   title: "YTÜ CORE",
-  icons: { icon: "/portal-icon.svg", apple: "/brand/apple-touch-icon.png" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/portal-icon.svg", type: "image/svg+xml", sizes: "any" },
+    ],
+    apple: "/brand/apple-touch-icon.png",
+  },
+  openGraph: { images: ["https://ytucore.com/brand/og-image.png"] },
   description: "Autonomous systems, engineering and research.",
 };
 
