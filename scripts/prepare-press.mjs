@@ -2,7 +2,7 @@ import {readFileSync, writeFileSync,copyFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
 const issue=Buffer.concat(['a','b'].map(x=>readFileSync('press/05.'+x)))
-if(createHash('sha256').update(issue).digest('hex')!=='a833504750a7a7aa690b5959569a27e3d50fe64165a6b48a24c54dcd680a595c')throw Error('Invalid issue 05')
+if(createHash('sha256').update(issue).digest('hex')!=='a7912041908298a77bf456480c30c333fe65a3f12671b1a7976a740da0bf483a')throw Error('Invalid issue 05')
 writeFileSync('public/core/5.pdf',issue)
 for(const name of ['pdf.min.mjs','pdf.worker.min.mjs'])copyFileSync('node_modules/pdfjs-dist/build/'+name,'public/core/'+name)
 copyFileSync('node_modules/pdfjs-dist/LICENSE','public/core/pdfjs-license.txt')
