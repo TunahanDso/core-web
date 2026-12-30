@@ -220,7 +220,7 @@
     "body": "Sensörler ve aktüatörler arasında zaman duyarlı kontrol ve ortak elektronik arayüzleri araştırılır.",
     "english": "Research time-sensitive control and shared electronics interfaces.",
     "ref": "",
-    "tech": "hydrust hydrocard",
+    "tech": "hydrust hydrocard hydrochip",
     "capabilities": "Kart ve MCU|Sürücüler ve güç|Donanım testleri",
     "capabilitiesEn": "Boards and MCUs|Drivers and power|Hardware testing"
   },
@@ -250,7 +250,7 @@
     "body": "Ön tasarım, ölçüm ve teknik yayınlarla araştırma sonuçları ekipler arasında paylaşılır.",
     "english": "Share research through preliminary design, measurement and technical publishing.",
     "ref": "",
-    "tech": "hydro-studio hydronom-ai",
+    "tech": "hydro-studio hydronom-ai hydrochip",
     "capabilities": "Deney tasarımı|Model doğrulama|Bilimsel yayın",
     "capabilitiesEn": "Experiment design|Model validation|Scientific publishing"
   },
@@ -429,6 +429,23 @@
     "tech": "hydrust runtime",
     "io": "Güç ve veri → kart arayüzleri",
     "ioEn": "Power and data → board interfaces"
+  },
+  {
+    "id": "hydrochip",
+    "kind": "teknolojiler",
+    "title": "Hydrochip",
+    "img": "hydrochip",
+    "team": "",
+    "status": "research",
+    "tr": "Amaç güdümlü, öğrenen ve yeniden yapılandırılabilir işlemci mimarisi araştırması.",
+    "en": "Research into goal-directed, learning and reconfigurable processor architecture.",
+    "body": "Hydrochip, temel mantık işlemlerinden yeni hesaplama yöntemleri keşfetmeyi, doğrulanmış bileşik işlemleri yeniden kullanmayı ve fiziksel donanım organizasyonunu göreve göre uyarlamayı hedefler. Çok katmanlı hesaplama dokusu, RISC-V başlangıç/uyumluluk arayüzü ve değiştirilemez emniyet sınırları araştırma yönleridir. P0 aşamasında iki girişli Boole işlevleri için yazılımsal keşif ve aktarım deneyi çalıştırılmıştır. FPGA, üretilmiş çip, RISC-V entegrasyonu veya fiziksel performans ölçümü henüz yoktur.",
+    "english": "Hydrochip investigates discovering computation methods from primitive logic, reusing verified composite operations and adapting hardware organization to goals. Multi-granular fabric, a RISC-V bootstrap/compatibility interface and immutable safety constraints are research directions. P0 has exercised a software discovery and reuse experiment on two-input Boolean functions. No FPGA, fabricated chip, RISC-V integration or measured hardware performance yet.",
+    "ref": "",
+    "tech": "hydrocard hydronom",
+    "io": "Amaç + kısıtlar → doğrulanmış hesaplama organizasyonu",
+    "ioEn": "Goal + constraints → verified computation organization",
+    "url": "https://github.com/TunahanDso/hydrochip"
   },
   {
     "id": "hydrolink",
@@ -933,6 +950,21 @@
     "ref": "1:17",
     "body": "Bilimsel ölçümler, deney kaydı ve güvenli doğrulama",
     "english": "Scientific measurements, experiment logging and safe validation"
+  },
+  {
+    "id": "hydrochip-p0",
+    "kind": "arastirma",
+    "title": "Hydrochip P0 — İlk mimari keşif deneyi",
+    "titleEn": "Hydrochip P0 — First architecture discovery experiment",
+    "img": "hydrochip-p0",
+    "status": "research",
+    "ref": "",
+    "tech": "hydrochip",
+    "tr": "Yalnızca doğruluk tablosundan dört NAND düğümlü XOR keşfedildi. Öğrenilmiş XOR ile XNOR aramasında incelenen durum sayısı 126'dan 13'e indi; genişletilmiş NAND sayısı iki yöntemde de 5. Sonuçlar küçük bir yazılım modeline aittir; donanım hızlanması ölçülmedi.",
+    "en": "A four-NAND XOR was discovered from its truth table. Reusing learned XOR reduced expanded XNOR search states from 126 to 13; both methods expand to five NAND instances. These are results of a small software model, not measured hardware acceleration.",
+    "body": "Altı otomatik test geçti; 16 iki girişli Boole hedefi tüm dört giriş kombinasyonu üzerinde doğrulandı. Sonraki araştırma aşamaları topoloji kısıtları, RTL, FPGA ve fiziksel maliyet ölçümleridir.",
+    "english": "Six automated tests passed; all 16 two-input Boolean goals were exhaustively verified across four input combinations. Next phases investigate topology constraints, RTL, FPGA and physical cost measurements.",
+    "url": "https://github.com/TunahanDso/hydrochip/blob/main/experiments/P0.md"
   },
   {
     "id": "otonomi",

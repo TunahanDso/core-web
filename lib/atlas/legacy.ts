@@ -9,7 +9,7 @@ export async function legacy(params:Promise<{locale:string,slug?:string}>,sectio
  const rows=await published()
  if(section==='takimlar'&&rows.some(e=>e.kind==='birimler'&&e.id===slug))redirect(prefix+'birimler/'+slug)
  if(section==='projeler'){
-  const key=({"hydronom":"hydronom","hydrocard":"hydrocard","hydronom-ai":"hydronom-ai","core-runtime":"runtime","hydro-sdk":"hydronom-sdk","ground-station":"hydronom-ops","ops-screens":"hydronom-ops","gateway":"hydrolink","telemetry-protocol":"hydrolink"} as Record<string,string>)[slug]
+  const key=({"hydronom":"hydronom","hydrocard":"hydrocard","hydrochip":"hydrochip","hydronom-ai":"hydronom-ai","core-runtime":"runtime","hydro-sdk":"hydronom-sdk","ground-station":"hydronom-ops","ops-screens":"hydronom-ops","gateway":"hydrolink","telemetry-protocol":"hydrolink"} as Record<string,string>)[slug]
   if(key)redirect(prefix+'teknolojiler/'+key)
   if(['arazi-robotu','rover'].includes(slug))redirect(prefix+'projeler/arazi')
   if(!rows.some(e=>e.kind==='projeler'&&e.id===slug))redirect(prefix+'kayitlar/'+encodeURIComponent(slug))
