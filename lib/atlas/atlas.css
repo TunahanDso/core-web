@@ -264,3 +264,4 @@ body:has(#atlas){max-width:none;width:100%;background:#0a0d0f}body:has(#atlas)::
 #atlas .hc-bench:has(#hc0:checked):has(#hc1:not(:checked)):has(#hc2:checked) .hc-v5{display:block}
 #atlas .hc-bench:has(#hc0:not(:checked)):has(#hc1:checked):has(#hc2:checked) .hc-v6{display:block}
 #atlas .hc-bench:has(#hc0:checked):has(#hc1:checked):has(#hc2:checked) .hc-v7{display:block}
+#atlas svg.link-arrow{display:inline-block;width:.82em;height:.82em;margin:0;vertical-align:-.03em;flex:none}

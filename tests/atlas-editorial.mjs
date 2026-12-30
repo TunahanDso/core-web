@@ -5,6 +5,7 @@ const rows=JSON.parse(readFileSync('lib/atlas/catalog.json','utf8'))
 for(const lang of ['tr','en']){
  for(const [kind,id] of [['',''],...Object.keys({projeler:1,takimlar:1,teknolojiler:1,dergiler:1,yarismalar:1,envanter:1,katil:1,hakkimizda:1}).map(k=>[k,'']),...rows.filter(e=>e.kind!=='arsiv').map(e=>[e.kind,e.id])]){
   const p=render(rows,lang,kind,id);assert.ok(p,kind+'/'+id)
+  assert.doesNotMatch(p.html,/↗|\$\{arrow\}/)
   assert.ok(!p.html.includes('href="/'+lang+'/arsiv'),kind+'/'+id+' public archive')
   assert.ok(!p.html.includes('href="/'+lang+'/projects'),kind+'/'+id+' legacy link')
  }
