@@ -1,0 +1,2 @@
+document.addEventListener('toggle',e=>{if(e.target.matches('.cf details:not([open])'))e.target.querySelector('video')?.pause()},true)
+document.addEventListener('play',e=>{if(e.target.matches('.cf video'))document.querySelectorAll('.cf video').forEach(v=>{if(v!==e.target)v.pause()})},true)

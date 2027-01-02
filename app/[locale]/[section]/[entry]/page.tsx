@@ -22,6 +22,6 @@ export async function generateMetadata(props:Props){
  return {title:title+' · YTÜ CORE',description,alternates:{canonical:link(locale),languages:{tr:link('tr'),en:link('en')}},openGraph:{title,description,url:link(locale),images:['https://ytucore.com'+(image.startsWith('/api/')?image:'/core/'+image+'.webp')]}}
 }
 export default async function Page(props:Props){
- const {html}=await view(props)
- return <><div dangerouslySetInnerHTML={{__html:html}}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'YTÜ CORE',url:'https://ytucore.com',logo:'https://ytucore.com/brand/maskable-512.png'})}}/><script src="/core/ui.js?v=roadmap-2" async/></>
+ const {html,path}=await view(props)
+ return <> {path==='arastirma/confluence' && <script src="/confluence/player.js" defer/>}<div dangerouslySetInnerHTML={{__html:html}}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'YTÜ CORE',url:'https://ytucore.com',logo:'https://ytucore.com/brand/maskable-512.png'})}}/><script src="/core/ui.js?v=roadmap-2" async/></>
 }

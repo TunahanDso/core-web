@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:04.900
+The vehicle whose sensor fell silent. One failure, one cause, one rule.
+
+2
+00:00:05.100 --> 00:00:15.900
+Arazi carries supplies through the storm
+
+3
+00:00:16.100 --> 00:00:26.900
+Second 1640: the lidar falls silent. It was the only sensor that sees what lies on the road
+
+4
+00:00:27.100 --> 00:00:39.900
+The vehicle does not stop and hits the debris of a landslide
+
+5
+00:00:40.100 --> 00:00:49.900
+It hits again and again, and drives on
+
+6
+00:00:50.100 --> 00:00:54.900
+9 collisions in a single run.
+
+7
+00:00:55.100 --> 00:01:06.900
+The vehicle knew that its sensor was silent but did not tie its speed to it. The landslide was not on the map. The world was faulty too: the debris did not stop the vehicle.
+
+8
+00:01:07.100 --> 00:01:18.900
+Wheels stand still when the range sensor has not looked for 2 seconds. They go on when it returns; after 120 seconds the task is handed back. The rule is tied to no place and no vehicle name.
+
+9
+00:01:19.100 --> 00:01:22.900
+The same seed, the new version.
+
+10
+00:01:23.100 --> 00:01:34.900
+The lidar falls silent again; this time the vehicle stops
+
+11
+00:01:35.100 --> 00:01:44.900
+It waits and says why
+
+12
+00:01:45.100 --> 00:01:56.900
+The sensor returns and the vehicle goes on
+
+13
+00:01:57.100 --> 00:02:01.900
+0 collisions under the same conditions.
+
+14
+00:02:02.100 --> 00:02:14.900
+The fleet reached 4 people in this run, 4 with the earlier version. The failed run was kept. A limit remains: a touch of two vehicles is counted but not pushed back.
+
+15
+00:02:15.100 --> 00:02:27.900
+The rule covers wheels and boats, not the diver. With a silent sonar Derun reported the passage under the broken bridge as clear, in 4 of 4 flights. Nobody used it. The defect is open in this version.
+
+16
+00:02:28.100 --> 00:02:31.900
+A failure is a record. Simulation only.
