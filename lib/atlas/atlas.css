@@ -269,7 +269,8 @@ body:has(#atlas){max-width:none;width:100%;background:#0a0d0f}body:has(#atlas)::
 /* Confluence • simulation feature */
 #atlas .cf {--water:#80e4dc;background:#091318;color:#fff9ef;--accent:#ff893f;--rule:#35464d;--dim:#c6d3d9}
 #atlas .cf section{padding-inline:max(5vw,(100vw - 1280px)/2)}
-#atlas .cf .cf-hero{background:linear-gradient(90deg,#061016f5 0%,#05131991 48%,transparent 98%),linear-gradient(0deg,#091318,transparent 58%),url('/confluence/02.webp') center/cover;padding-block:clamp(85px,11vw,190px);border:none}
+#atlas .cf .cf-hero{position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(85px,11vw,190px);border:none}
+#atlas .cf .cf-hero::before{content:"";position:absolute;inset:-14% 0 -10%;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#061016f5 0%,#05131991 48%,transparent 98%),linear-gradient(0deg,#091318,transparent 58%),url('/confluence/02.webp') center/cover}
 #atlas .cf h1{font-size:clamp(52px,9vw,145px);line-height:.94;letter-spacing:-.065em;margin:.34em 0}
 #atlas .cf h1 span,#atlas .cf summary span{color:var(--accent)}
 #atlas .cf h2{margin:.4em 0 .74em;font-size:clamp(36px,5.3vw,84px)}
@@ -302,5 +303,5 @@ body:has(#atlas){max-width:none;width:100%;background:#0a0d0f}body:has(#atlas)::
 #atlas .cf-plot input:checked+label{background:var(--water);color:#091318}
 #atlas .cf-plot input:focus-visible+label{outline:3px solid orange}
 #atlas #cfSky:checked~.mode,#atlas #cfMode:checked~.sky{display:none}
-#atlas .cf aside{border-left:3px solid var(--accent);padding:22px;background:#14232b;margin:30px 0;font:17px/1.6 system-ui;letter-spacing:0}
-@media(max-width:760px){#atlas .cf-two{grid-template-columns:100%;gap:16px}#atlas .cf-three{gap:8px;font-size:14px}#atlas .cf .cf-hero{background-position:60% center}#atlas .cf-hero small{max-width:28ch}#atlas .cf .cf-hero a{font-size:14px;padding:12px}#atlas .cf .cf-plot{margin-bottom:25px}#atlas .cf summary{font-size:15px}#atlas .cf .cf-row{font-size:14px}}
+#atlas .cf aside{position:static;border-left:3px solid var(--accent);padding:22px;background:#14232b;margin:30px 0;font:17px/1.6 system-ui;letter-spacing:0}
+@media(max-width:760px){#atlas .cf-two{grid-template-columns:100%;gap:16px}#atlas .cf-three{gap:8px;font-size:14px}#atlas .cf .cf-hero::before{background-position:60% center}#atlas .cf-hero small{max-width:28ch}#atlas .cf .cf-hero a{font-size:14px;padding:12px}#atlas .cf .cf-plot{margin-bottom:25px}#atlas .cf summary{font-size:15px}#atlas .cf .cf-row{font-size:14px}}
